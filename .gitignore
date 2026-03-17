@@ -13,6 +13,10 @@ venv/
 # Training/runtime artifacts
 runs/
 logs/
+tracking_results/fish_detection/
+
+# Local helper file
+conda
 
 # OS files
 Thumbs.db
