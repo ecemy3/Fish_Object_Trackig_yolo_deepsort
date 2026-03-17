@@ -1,26 +1,86 @@
-# Fish Object Tracking (YOLOv8 + DeepSORT)
+# Fish Object Tracking (YOLOv8 + DeepSORT/ByteTrack)
 
-This repository contains a fish object detection and tracking project built with:
+This project trains a fish detector with YOLOv8 and runs multi-object tracking on videos using DeepSORT/ByteTrack-style tracking.
 
-- YOLOv8 for detection
-- DeepSORT/ByteTrack-style tracking configuration
+## Project Summary
 
-## Main scripts
+- Detection model: YOLOv8 (`yolov8m.pt` as base model)
+- Tracking: YOLO `track(...)` with ByteTrack configuration
+- Dataset format: YOLOv8 detection dataset (`images` and `labels`)
+- Included outputs: sample tracking result videos
 
-- `train_model.py`: model training flow
-- `fish_tracking.py`: detection + tracking inference pipeline
-- `merge_datasets.py`: merges multiple datasets into one unified YOLO dataset
+## Main Scripts
 
-## Datasets
+- `merge_datasets.py`: merges multiple YOLO datasets into one unified dataset under `merged_fish_dataset/`
+- `train_model.py`: trains YOLOv8 on merged dataset
+- `fish_tracking.py`: runs detection and tracking on videos
 
-The repository includes multiple YOLO-format datasets and a merged dataset directory used for training.
+## Folder Overview
 
-## Tracking outputs
+- `configs/bytetrack.yaml`: tracker config file
+- `merged_fish_dataset/`: merged train/valid/test dataset + `data.yaml`
+- `runs/detect/fish_detection/`: training artifacts (`best.pt`, `last.pt`, plots)
+- `videos/`: input videos for inference/tracking
+- `tracking_results/fish_tracking/`: tracking output videos
 
-Tracking result videos are included so outputs can be reviewed directly.
+## Quick Start
+
+1. Install dependencies.
+
+```bash
+pip install ultralytics opencv-python pyyaml torch
+```
+
+2. Merge datasets.
+
+```bash
+python merge_datasets.py
+```
+
+3. Train model.
+
+```bash
+python train_model.py
+```
+
+4. Run tracking.
+
+```bash
+python fish_tracking.py
+```
+
+## Training Notes
+
+- `train_model.py` expects merged dataset at:
+	`D:/Erkba/Fish_Object_Trackig/merged_fish_dataset/data.yaml`
+- Training output is written to:
+	`runs/detect/fish_detection/`
+- Best weights are saved at:
+	`runs/detect/fish_detection/weights/best.pt`
+
+## Tracking Notes
+
+- `fish_tracking.py` searches a video automatically in `videos/`.
+- Tracking output directory:
+	`tracking_results/fish_tracking/`
+- Detection output directory:
+	`tracking_results/fish_detection/`
+
+## Included Result Videos
+
+Tracking output videos are included in:
 
 - `tracking_results/fish_tracking/`
 
-## Notes
+This lets viewers inspect final tracking quality directly from repository content.
 
-- Large video files are stored using Git LFS.
+## Git LFS
+
+Large video files are tracked with Git LFS (`*.avi`, `*.mp4`, `*.mov`, `*.mkv`).
+
+If you clone this repository and need media files:
+
+```bash
+git lfs install
+git lfs pull
+```
