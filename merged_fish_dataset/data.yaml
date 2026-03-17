@@ -1,0 +1,6 @@
+names:
+- Fish
+nc: 1
+test: D:\Erkba\Fish_Object_Trackig\merged_fish_dataset\test\images
+train: D:\Erkba\Fish_Object_Trackig\merged_fish_dataset\train\images
+val: D:\Erkba\Fish_Object_Trackig\merged_fish_dataset\valid\images
