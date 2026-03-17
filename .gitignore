@@ -1,0 +1,19 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Local Python environments
+env310/
+.venv/
+venv/
+
+# IDE and editor state
+.vscode/
+
+# Training/runtime artifacts
+runs/
+logs/
+
+# OS files
+Thumbs.db
+.DS_Store
